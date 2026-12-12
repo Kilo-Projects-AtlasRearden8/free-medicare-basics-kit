@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicare Coverage Log — Free Basics Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --blue: #1d4ed8; --blue-bg: #eff6ff; --warn: #b45309; --warn-bg: #fffbeb; --green: #15803d; --green-bg: #f0fdf4; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.6; margin: 0; padding: 24px; background: #ffffff; font-size: 15px; }
+  .kit-header { border-bottom: 3px solid var(--blue); padding-bottom: 16px; margin-bottom: 24px; }
+  .kit-header h1 { margin: 0 0 8px 0; font-size: 26px; color: var(--blue); }
+  .kit-header p.sub { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 20px; margin: 26px 0 10px; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; color: var(--blue); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .callout { border-left: 4px solid; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-bg); color: #7c2d12; }
+  .callout.green { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+  .callout.blue { border-color: var(--blue); background: var(--blue-bg); color: #1e3a8a; }
+  .callout strong { display: block; margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; color: #374151; }
+  .fillable { background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin: 12px 0; }
+  .fillable h3 { margin-top: 0; color: var(--blue); border: none; padding: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 8px 0; }
+  @media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } table { font-size: 12.5px; } th, td { padding: 6px 8px; } }
+  label { font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 3px; }
+  input, select, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; font-family: inherit; }
+  textarea { min-height: 55px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #9ca3af; }
+  .checkbox-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  .checkbox-row input { width: auto; }
+  .button-group { margin: 18px 0; }
+  button { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-right: 8px; }
+  button:hover { background: #1e40af; }
+  button.secondary { background: #f3f4f6; color: var(--ink); border: 1px solid var(--line); }
+  button.secondary:hover { background: #e5e7eb; }
+  .kicker { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .disclaimer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 30px; }
+  .disclaimer strong { color: var(--ink); }
+  .local-links { margin: 14px 0; padding: 12px 16px; background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+  .local-links a { color: var(--blue); text-decoration: none; }
+  .local-links a:hover { text-decoration: underline; }
+  .local-links strong { color: #374151; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 13px; }
+    .kit-header { border-bottom: 1px solid #000; padding-bottom: 10px; margin-bottom: 18px; }
+    .button-group, .no-print { display: none !important; }
+    h2 { page-break-before: always; padding-top: 0; margin-top: 0; border-bottom: 1px solid #000; }
+    h2:first-of-type { page-break-before: avoid; }
+    table, .fillable { page-break-inside: avoid; }
+    tr { page-break-inside: avoid; }
+    a::after { content: " (" attr(href) ")"; font-size: 11px; color: #666; }
+    a[href^="#"]::after { content: ""; }
+    .disclaimer { border-top: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="kit-header">
+  <p class="kicker">Free Medicare Basics Kit &middot; Asdale Dynamics, LLC</p>
+  <h1>Medicare Coverage Log</h1>
+  <p class="sub">Keep one place for your doctors, prescriptions, claims, and out-of-pocket costs. Fill in by hand after printing, or type in your browser first. Education only &mdash; not insurance advice.</p>
+</div>
+
+<div class="local-links"><strong>Other kit pages:</strong>
+  <a href="enrollment-timeline.html">Enrollment Timeline</a> &middot;
+  <a href="plan-comparison-worksheet.html">Plan-Comparison Worksheet</a> &middot;
+  <a href="claim-appeal-templates.html">Claim-Appeal Templates</a>
+</div>
+
+<h2>1. Your coverage snapshot</h2>
+<div class="fillable">
+  <h3>Policy information</h3>
+  <div class="field-row">
+    <div><label>Your name</label><input type="text"></div>
+    <div><label>Date started</label><input type="date"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Medicare number</label><input type="text" placeholder="1EG4-TE5-MK72"></div>
+    <div><label>Part A effective date</label><input type="date"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Part B effective date</label><input type="date"></div>
+    <div><label>Part D plan name</label><input type="text"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Medicare Advantage plan name (if any)</label><input type="text"></div>
+    <div><label>Medigap plan name (if any)</label><input type="text"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Annual deductible met so far ($)</label><input type="number" placeholder="0"></div>
+    <div><label>Out-of-pocket maximum ($)</label><input type="number" placeholder="0"></div>
+  </div>
+</div>
+
+<h2>2. My doctors and providers</h2>
+<p>List the providers you see regularly so you always have their contact info and can confirm whether they accept your Medicare coverage.</p>
+<table>
+  <thead><tr><th>Provider name</th><th>Specialty</th><th>Accepts Medicare?</th><th>Phone</th><th>Next appointment</th></tr></thead>
+  <tbody>
+    <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Yes</option><option>No</option><option>Not sure</option></select></td><td><input type="tel" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+    <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Yes</option><option>No</option><option>Not sure</option></select></td><td><input type="tel" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+    <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Yes</option><option>No</option><option>Not sure</option></select></td><td><input type="tel" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+    <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Yes</option><option>No</option><option>Not sure</option></select></td><td><input type="tel" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+    <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Yes</option><option>No</option><option>Not sure</option></select></td><td><input type="tel" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+  </tbody>
+</table>
+
+<h2>3. My prescription drugs</h2>
+<div class="fillable">
+  <h3>Current medications</h3>
+  <table>
+    <thead><tr><th>Drug name</th><th>Dosage / frequency</th><th>Prescribing doctor</th><th>Pharmacy</th><th>Monthly cost ($)</th><th>Refill due</th></tr></thead>
+    <tbody>
+      <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+      <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+      <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+      <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+      <tr><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="date" style="width:100%;border:none;background:transparent;"></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="callout blue">
+  <strong>Part D annual notice.</strong> Each fall your Part D plan sends an Annual Notice of Change. Review it before October 15 &mdash; premiums, copays, and the covered-drug list (formulary) can change January 1. That is also when the Annual Enrollment Period lets you switch plans.
+</div>
+
+<h2>4. Claims and out-of-pocket costs</h2>
+<p>Track what Medicare and your supplemental insurance paid, and what you owed, so you can spot billing errors and appeal anything wrong (see the Claim-Appeal Templates page).</p>
+<table>
+  <thead><tr><th>Date of service</th><th>Provider</th><th>Service</th><th>Billed ($)</th><th>Medicare paid ($)</th><th>You paid ($)</th><th>Claim status</th></tr></thead>
+  <tbody>
+    <tr><td><input type="date" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Paid</option><option>Denied</option><option>Pending</option><option>Appealed</option></select></td></tr>
+    <tr><td><input type="date" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Paid</option><option>Denied</option><option>Pending</option><option>Appealed</option></select></td></tr>
+    <tr><td><input type="date" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Paid</option><option>Denied</option><option>Pending</option><option>Appealed</option></select></td></tr>
+    <tr><td><input type="date" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Paid</option><option>Denied</option><option>Pending</option><option>Appealed</option></select></td></tr>
+    <tr><td><input type="date" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><input type="text" style="width:100%;border:none;background:transparent;"></td><td><select style="width:100%"><option>Paid</option><option>Denied</option><option>Pending</option><option>Appealed</option></select></td></tr>
+  </tbody>
+</table>
+
+<h2>5. Quarterly cost summary</h2>
+<div class="fillable">
+  <h3>Totals</h3>
+  <div class="field-row">
+    <div><label>Quarter (e.g., Q1 2027)</label><input type="text"></div>
+    <div><label>Total premiums paid ($)</label><input type="number" placeholder="0"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Total out-of-pocket for care ($)</label><input type="number" placeholder="0"></div>
+    <div><label>Total spent on prescriptions ($)</label><input type="number" placeholder="0"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Claims denied this quarter</label><input type="number" placeholder="0"></div>
+    <div><label>Claims appealed this quarter</label><input type="number" placeholder="0"></div>
+  </div>
+</div>
+
+<h2>6. Documents to keep with this log</h2>
+<ul>
+  <li>Your Medicare card (front and back)</li>
+  <li>Medigap, Medicare Advantage, or Part D member cards</li>
+  <li>Most recent Medicare Summary Notice (MSN) &mdash; the statement Original Medicare sends you every 3 months showing what providers billed, what Medicare approved, and what you may owe</li>
+  <li>Explanation of Benefits (EOB) from private plans &mdash; similar statements from Medicare Advantage, Part D, or Medigap insurers</li>
+  <li>Receipts for out-of-pocket medical costs, including pharmacy receipts</li>
+</ul>
+
+<h2>7. How to read your Medicare statements</h2>
+<p>A <strong>Medicare Summary Notice (MSN)</strong> is not a bill. It is a statement Original Medicare mails you every 3 months (or you can view it online at Medicare.gov). It lists every service providers billed to Medicare, the amount Medicare approved, how much Medicare paid, and any amount you may be billed by the provider. Review each line: if you see a service you did not receive, or a denial you do not understand, that is your cue to call the provider or file an appeal (see the Claim-Appeal Templates page).</p>
+<p>An <strong>Explanation of Benefits (EOB)</strong> is the private-plan version: Medicare Advantage, Part D, and Medigap insurers send EOBs after they process claims. They show the same information &mdash; billed amount, allowed amount, plan payment, and your cost share &mdash; and they count toward your deductible and out-of-pocket maximum.</p>
+<p><strong>Record retention tip.</strong> Keep MSNs and EOBs for at least as long as you could need them for a claim or appeal, and keep this coverage log with them. If you switch plans during Annual Enrollment Period (October 15 &ndash; December 7), print a fresh copy of this log for the new plan year.</p>
+
+<h2>8. My notes and questions</h2>
+<div class="fillable">
+  <h3>Questions for my next call to Medicare, SHIP, or my plan</h3>
+  <textarea placeholder="Write down questions as they come up, so you do not forget them during a phone call."></textarea>
+  <div style="margin-top:10px;"><label>Call log (date, who I spoke with, what they said)</label><textarea placeholder="Date &mdash; person &mdash; summary"></textarea></div>
+</div>
+
+<div class="callout green">
+  <strong>Why keep this log.</strong> If a claim is denied, your appeal is stronger when you can point to dates, providers, and what was billed. Use the Claim-Appeal Templates page to write your appeal.
+</div>
+
+<div class="local-links"><strong>Next in kit:</strong>
+  <a href="claim-appeal-templates.html">Claim-Appeal Templates &rsaquo;</a> &middot;
+  <a href="enrollment-timeline.html">Enrollment Timeline &rsaquo;</a> &middot;
+  <a href="plan-comparison-worksheet.html">Plan-Comparison Worksheet &rsaquo;</a>
+</div>
+
+<div class="button-group no-print">
+  <button onclick="window.print()">Print this page (Ctrl+P)</button>
+  <button class="secondary" onclick="document.querySelectorAll('input,textarea,select').forEach(e=>e.value=''); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false);">Clear all fields</button>
+</div>
+
+<div class="disclaimer">
+  <strong>Asdale Dynamics, LLC &mdash; education only, not insurance advice.</strong> This log helps you organize your own records; it does not replace official Medicare statements (Medicare Summary Notices or Explanations of Benefits), which are the authoritative record of what was paid. It is not medical, insurance, or legal advice, and Asdale Dynamics, LLC is not affiliated with or endorsed by the U.S. government or the Medicare program. Verify claim and coverage details at <a href="https://www.medicare.gov">Medicare.gov</a> or call 1-800-MEDICARE (1-800-633-4227).
+</div>
+
+</body>
+</html>

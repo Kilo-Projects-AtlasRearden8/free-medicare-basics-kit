@@ -1,0 +1,25 @@
+{
+  "name": "free-medicare-basics-kit",
+  "version": "1.0.0",
+  "description": "Free fillable, printable Medicare basics kit: enrollment timeline, plan-comparison worksheet, coverage log, and claim-appeal templates. Education only, not insurance advice.",
+  "type": "module",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Asdale Dynamics, LLC",
+  "author": "Asdale Dynamics, LLC",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "*.html",
+    "*.md",
+    "LICENSE",
+    "test"
+  ]
+}

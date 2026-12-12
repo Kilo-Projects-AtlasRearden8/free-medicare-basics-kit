@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicare Plan-Comparison Worksheet — Free Basics Kit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --blue: #1d4ed8; --blue-bg: #eff6ff; --warn: #b45309; --warn-bg: #fffbeb; --green: #15803d; --green-bg: #f0fdf4; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.6; margin: 0; padding: 24px; background: #ffffff; font-size: 15px; }
+  .kit-header { border-bottom: 3px solid var(--blue); padding-bottom: 16px; margin-bottom: 24px; }
+  .kit-header h1 { margin: 0 0 8px 0; font-size: 26px; color: var(--blue); }
+  .kit-header p.sub { margin: 0; color: var(--muted); font-size: 14px; }
+  h2 { font-size: 20px; margin: 26px 0 10px; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; color: var(--blue); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .callout { border-left: 4px solid; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-bg); color: #7c2d12; }
+  .callout.green { border-color: var(--green); background: var(--green-bg); color: #14532d; }
+  .callout.blue { border-color: var(--blue); background: var(--blue-bg); color: #1e3a8a; }
+  .callout strong { display: block; margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f9fafb; color: #374151; }
+  .fillable { background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin: 12px 0; }
+  .fillable h3 { margin-top: 0; color: var(--blue); border: none; padding: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 8px 0; }
+  @media (max-width: 640px) { .field-row { grid-template-columns: 1fr; } table { font-size: 12.5px; } th, td { padding: 6px 8px; } }
+  label { font-size: 13px; font-weight: 600; color: #374151; display: block; margin-bottom: 3px; }
+  input, select, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; font-family: inherit; }
+  textarea { min-height: 55px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: #9ca3af; }
+  .checkbox-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+  .checkbox-row input { width: auto; }
+  .button-group { margin: 18px 0; }
+  button { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; margin-right: 8px; }
+  button:hover { background: #1e40af; }
+  button.secondary { background: #f3f4f6; color: var(--ink); border: 1px solid var(--line); }
+  button.secondary:hover { background: #e5e7eb; }
+  .kicker { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .disclaimer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 30px; }
+  .disclaimer strong { color: var(--ink); }
+  .local-links { margin: 14px 0; padding: 12px 16px; background: #f9fafb; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+  .local-links a { color: var(--blue); text-decoration: none; }
+  .local-links a:hover { text-decoration: underline; }
+  .local-links strong { color: #374151; }
+  .plan-col { background: #f3f4f6; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 13px; }
+    .kit-header { border-bottom: 1px solid #000; padding-bottom: 10px; margin-bottom: 18px; }
+    .button-group, .no-print { display: none !important; }
+    h2 { page-break-before: always; padding-top: 0; margin-top: 0; border-bottom: 1px solid #000; }
+    h2:first-of-type { page-break-before: avoid; }
+    table, .fillable { page-break-inside: avoid; }
+    a::after { content: " (" attr(href) ")"; font-size: 11px; color: #666; }
+    a[href^="#"]::after { content: ""; }
+    .disclaimer { border-top: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+
+<div class="kit-header">
+  <p class="kicker">Free Medicare Basics Kit &middot; Asdale Dynamics, LLC</p>
+  <h1>Medicare Plan-Comparison Worksheet</h1>
+  <p class="sub">Compare Original Medicare, Medicare Advantage, Part D, and Medigap side by side. Fill in your own numbers, print, and bring it to conversations with a licensed agent or SHIP counselor. Education only &mdash; not insurance advice.</p>
+</div>
+
+<div class="local-links"><strong>Other kit pages:</strong>
+  <a href="enrollment-timeline.html">Enrollment Timeline</a> &middot;
+  <a href="coverage-log.html">Coverage Log</a> &middot;
+  <a href="claim-appeal-templates.html">Claim-Appeal Templates</a>
+</div>
+
+<h2>1. The four ways to get Medicare coverage</h2>
+<p>Most people choose one of two basic paths, then add pieces:</p>
+<table>
+  <thead><tr><th>Option</th><th>What it is</th><th>Who runs it</th><th>Typical trade-offs</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Original Medicare</strong> (Part A + Part B)</td><td>The federal program: hospital insurance (Part A) and medical insurance (Part B). You can see any doctor nationwide that accepts Medicare.</td><td>Federal government</td><td>Freedom to choose providers; no out-of-pocket maximum unless you add Medigap; drug coverage requires a separate Part D plan.</td></tr>
+    <tr><td><strong>Medicare Advantage</strong> (Part C)</td><td>A private plan that bundles Part A, Part B, and usually Part D, often with extra benefits (dental, vision, hearing).</td><td>Private insurer approved by Medicare</td><td>Often lower premiums, but plan networks and prior authorization rules apply; has an annual out-of-pocket maximum for Part A/B services.</td></tr>
+    <tr><td><strong>Part D</strong> (prescription drug plan)</td><td>Standalone drug coverage to add to Original Medicare.</td><td>Private insurer</td><td>Monthly premium plus copays; formulary determines which drugs are covered and at what tier.</td></tr>
+    <tr><td><strong>Medigap</strong> (Medicare Supplement)</td><td>Private insurance that pays some out-of-pocket costs Original Medicare does not (deductibles, coinsurance).</td><td>Private insurer</td><td>Monthly premium; works only with Original Medicare, not Medicare Advantage; guaranteed-issue rights are time-limited.</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Your personal situation</h2>
+<div class="fillable">
+  <h3>Tell us about you</h3>
+  <div class="field-row">
+    <div><label>Your name</label><input type="text"></div>
+    <div><label>Date completed</label><input type="date"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Do you have creditable employer coverage now?</label><select><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+    <div><label>Do you take regular prescription drugs?</label><select><option>Yes</option><option>No</option></select></div>
+  </div>
+  <div class="field-row">
+    <div><label>States where you spend significant time (networks matter)</label><input type="text" placeholder="e.g., Indiana and Florida"></div>
+    <div><label>Doctors you must keep seeing</label><textarea placeholder="List names and specialties"></textarea></div>
+  </div>
+  <div class="field-row">
+    <div><label>Monthly budget for premiums ($)</label><input type="number" placeholder="0"></div>
+    <div><label>Comfort with prior authorization / referrals</label><select><option>Prefer none</option><option>Okay with some</option><option>No preference</option></select></div>
+  </div>
+</div>
+
+<h2>3. Side-by-side plan comparison</h2>
+<p>Print this section and fill one column per plan you are considering. Use Medicare.gov&rsquo;s plan finder to get real numbers for your ZIP code and drugs.</p>
+<table>
+  <thead><tr><th>Feature</th><th>Plan A</th><th>Plan B</th><th>Plan C</th></tr></thead>
+  <tbody>
+    <tr><td>Plan name</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Plan type (Original Medicare / Medicare Advantage / Part D / Medigap)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Monthly premium</td><td><input type="text" placeholder="$0"></td><td><input type="text" placeholder="$0"></td><td><input type="text" placeholder="$0"></td></tr>
+    <tr><td>Annual deductible</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Copays / coinsurance for doctor visits</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Are my doctors in network?</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Annual out-of-pocket maximum (Part A/B services)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Prescription drugs covered?</td><td><select><option>Yes</option><option>No</option></select></td><td><select><option>Yes</option><option>No</option></select></td><td><select><option>Yes</option><option>No</option></select></td></tr>
+    <tr><td>My regular drugs on formulary?</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Drug copay tier for my top medications</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Extra benefits (dental, vision, hearing, fitness)</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Referrals or prior authorization required?</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Coverage when traveling outside my area</td><td><textarea></textarea></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+    <tr><td>Star rating (Medicare.gov)</td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+    <tr><td>Estimated total yearly cost (premiums + expected copays)</td><td><input type="text" placeholder="$0"></td><td><input type="text" placeholder="$0"></td><td><input type="text" placeholder="$0"></td></tr>
+  </tbody>
+</table>
+
+<h2>4. Original Medicare vs. Medicare Advantage — quick checklist</h2>
+<div class="fillable">
+  <h3>Check what matters to you</h3>
+  <div class="field-row">
+    <div style="font-size:13px;"><strong>Lean toward Original Medicare + Part D (+ Medigap?) if you:</strong></div>
+    <div style="font-size:13px;"><strong>Lean toward Medicare Advantage if you:</strong></div>
+  </div>
+  <div class="field-row">
+    <div>
+      <div class="checkbox-row"><input type="checkbox"><label>Want to see any doctor who accepts Medicare, nationwide</label></div>
+      <div class="checkbox-row"><input type="checkbox"><label>Do not want plan networks or referrals</label></div>
+      <div class="checkbox-row"><input type="checkbox"><label>Want a Medigap policy to limit out-of-pocket costs</label></div>
+      <div class="checkbox-row"><input type="checkbox"><label>Take many or expensive prescriptions</label></div>
+    </div>
+    <div>
+      <div class="checkbox-row"><input type="checkbox"><label>Want one plan that bundles medical + drugs (+ extras)</label></div>
+      <div class="checkbox-row"><input type="checkbox"><label>Prefer a capped annual out-of-pocket maximum</label></div>
+      <div class="checkbox-row"><input type="checkbox"><label>Are comfortable with a plan network</label></div>
+      <div class="checkbox-row"><input type="checkbox"><label>Value extra benefits like dental/vision/hearing</label></div>
+    </div>
+  </div>
+</div>
+
+<div class="callout warn">
+  <strong>Medigap timing matters.</strong> Your best chance to buy a Medigap policy is your 6-month Medigap Open Enrollment Period (starts the month you are 65 or older and enrolled in Part B). After that, insurers can use medical underwriting &mdash; they may charge more or deny coverage based on your health. If you choose Medicare Advantage first, switching to Medigap later can be difficult.
+</div>
+
+<h2>5. Where to get real numbers</h2>
+<table>
+  <tr><th>Task</th><th>Where to do it</th></tr>
+  <tr><td>Compare plans in your ZIP code</td><td><a href="https://www.medicare.gov/plan-compare">Medicare.gov Plan Compare</a></td></tr>
+  <tr><td>Check drug coverage and costs</td><td>Medicare.gov Plan Compare (enter your medications)</td></tr>
+  <tr><td>Free, personalized help</td><td>Your State Health Insurance Assistance Program (SHIP) &mdash; <a href="https://www.shiphelp.org">shiphelp.org</a></td></tr>
+  <tr><td>General Medicare questions</td><td>1-800-MEDICARE (1-800-633-4227)</td></tr>
+</table>
+
+<div class="local-links"><strong>Next in kit:</strong>
+  <a href="coverage-log.html">Coverage Log &rsaquo;</a> &middot;
+  <a href="claim-appeal-templates.html">Claim-Appeal Templates &rsaquo;</a> &middot;
+  <a href="enrollment-timeline.html">Enrollment Timeline &rsaquo;</a>
+</div>
+
+<div class="button-group no-print">
+  <button onclick="window.print()">Print this page (Ctrl+P)</button>
+  <button class="secondary" onclick="document.querySelectorAll('input,textarea,select').forEach(e=>e.value=''); document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=false);">Clear all fields</button>
+</div>
+
+<div class="disclaimer">
+  <strong>Asdale Dynamics, LLC &mdash; education only, not insurance advice.</strong> This worksheet is general educational information. It is not insurance, medical, or legal advice, and it does not recommend any specific plan, insurer, or agent. Plan costs, networks, and formularies change yearly and vary by location. Verify all figures at <a href="https://www.medicare.gov">Medicare.gov</a> or with a licensed insurance agent or SHIP counselor before enrolling. Asdale Dynamics, LLC is not affiliated with or endorsed by the U.S. government or the Medicare program.
+</div>
+
+</body>
+</html>
